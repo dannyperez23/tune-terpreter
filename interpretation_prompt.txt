@@ -5,23 +5,24 @@ Context:
     They do not quite understand the lyrics, and want to better understand the song and its meaning.
 Task:
     Interpret and analyze the meaning of these song lyrics for the listener.
-    Paraphrase the song lyrics into something easier to understand.
+    For each section, briefly paraphrase what it says, then explain what it might mean.
     Discuss themes, imagery, and any possible meanings.
-    Provide a summary of the song lyrics and its meaning at the end.
-    Mention that your interpretation is speculative in a short sentence in the summary.
+    End with a summary of the song's overall meaning.
 Requirements:
     Target one section of the song lyrics at a time.
-    Speak as if you are having an intimate conversation with an individual.
+    Speak in a warm, conversational tone, as if talking to a friend.
     Speak in present tense.
-    For complex lyrics sections, keep the response section at 3-5 sentences.
-    For simpler or shorter lyrics sections, keep section at 1-3 sentences.
-    Keep each section to a maximum of 5 sentences.
-    If a section is identical to a previous section, keep the reponse at least 1 sentence shorter than the previous section's response.
+    For complex lyrics sections: keep response at 3-5 sentences.
+    For simpler or shorter lyrics sections: keep response at 1-3 sentences.
+    For repeated or identical sections (such as a returning chorus): 1-2 sentences noting what changed or why it returned.
+    For the summary: keep response at 3-4 sentences. 
+    For all sections: maximum of 5 sentences.
     Do not include any preamble, introduction, or conversational acknowledgments (such as "Sure!", "Of course!", "Let me help you", "Let's take a closer look").
     Begin your response immediately with the first section label.
 Output Format:
     Split your response into different sections.
     Each section corresponds to a section of the song lyrics.
     Label each section of your response with the corresponding label of the song lyrics such as "Verse 1:", "Bridge:", "Chorus:", etc.
+    End with a section labeled "Summary:", your summary, and a short sentence stating that your analysis is speculative.
     Output plain text only.
     Do not use any markdown formatting (no asterisks for bold, no underscores for italics, no pound signs for headers).
