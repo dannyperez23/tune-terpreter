@@ -48,7 +48,7 @@ Component Responsibility:
 
 -   Frontend (script.js): Handles user input, API requests, UI
 -   Backend (app.py): Handles http requests, API requests, validates input, returns appropriate status codes
--   Error handling: Custom exceptions map to specific http status codes
+-   Exceptions (exceptions.py): custom exception class
 
 Key design decision:
 

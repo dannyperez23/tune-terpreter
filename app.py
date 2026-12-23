@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, request, jsonify
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from exceptions import SongNotFoundError, LyricsNotFoundError, GeniusServiceError, OpenAIServiceError
 
 # Configure logger
 logging.basicConfig(level=logging.INFO,
@@ -53,18 +54,6 @@ try:
 except FileNotFoundError:
     raise RuntimeError(f"Prompt file not found at {LLM_PROMPT_FILE}")
 
-# Custom Exception Handlers
-class SongNotFoundError(Exception):
-    pass
-
-class LyricsNotFoundError(Exception):
-    pass
-
-class GeniusServiceError(Exception):
-    pass
-
-class OpenAIServiceError(Exception):
-    pass
 
 # Function to fetch lyrics from Genius API
 def fetch_lyrics(song_title, artist_name):
