@@ -1,6 +1,7 @@
 import logging
 import pytest
-from app import interpret_lyrics, OpenAIServiceError
+from app import interpret_lyrics
+from exceptions import OpenAIServiceError
 import openai
 
 def test_interpret_lyrics_success(mocker):

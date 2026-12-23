@@ -1,6 +1,7 @@
 import logging
 import pytest
-from app import fetch_lyrics, SongNotFoundError, LyricsNotFoundError, GeniusServiceError
+from app import fetch_lyrics
+from exceptions import SongNotFoundError, LyricsNotFoundError, GeniusServiceError
 
 def test_fetch_lyrics_success(mocker):
     #Create a mock song object

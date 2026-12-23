@@ -1,5 +1,5 @@
 
-from app import SongNotFoundError, LyricsNotFoundError, GeniusServiceError, OpenAIServiceError
+from exceptions import SongNotFoundError, LyricsNotFoundError, GeniusServiceError, OpenAIServiceError
 
 
 def test_home_route(client):
