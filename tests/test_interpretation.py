@@ -12,18 +12,18 @@ def test_interpret_lyrics_success(mocker):
     mock_response.choices[0].message.content = "This is an interpretation"
 
     #Mock the OpenAI client
-    mock_llm_client = mocker.patch('app.llm_client')
-    mock_llm_client.chat.completions.create.return_value = mock_response
+    mock_openai_client = mocker.patch('app.openai_client')
+    mock_openai_client.chat.completions.create.return_value = mock_response
 
     result = interpret_lyrics("Test Lyrics here")
 
     assert result == "This is an interpretation"
     #Verify OpenAI was called with correct parameters
-    mock_llm_client.chat.completions.create.assert_called_once()
+    mock_openai_client.chat.completions.create.assert_called_once()
 
 def test_interpret_lyrics_rate_limit_error(mocker, caplog):
-    mock_llm_client = mocker.patch('app.llm_client')
-    mock_llm_client.chat.completions.create.side_effect = openai.RateLimitError(
+    mock_openai_client = mocker.patch('app.openai_client')
+    mock_openai_client.chat.completions.create.side_effect = openai.RateLimitError(
         "Rate limit exceeded",
         response=mocker.Mock(),
         body=None
@@ -36,8 +36,8 @@ def test_interpret_lyrics_rate_limit_error(mocker, caplog):
     assert "OpenAI rate limit exceeded" in caplog.text
 
 def test_interpret_lyrics_auth_error(mocker, caplog):
-    mock_llm_client = mocker.patch('app.llm_client')
-    mock_llm_client.chat.completions.create.side_effect = openai.AuthenticationError(
+    mock_openai_client = mocker.patch('app.openai_client')
+    mock_openai_client.chat.completions.create.side_effect = openai.AuthenticationError(
         "Invalid API key",
         response=mocker.Mock(),
         body=None
@@ -50,8 +50,8 @@ def test_interpret_lyrics_auth_error(mocker, caplog):
     assert "OpenAI authentication failed" in caplog.text
 
 def test_interpret_lyrics_timeout_error(mocker, caplog):
-    mock_llm_client = mocker.patch('app.llm_client')
-    mock_llm_client.chat.completions.create.side_effect = openai.APITimeoutError(
+    mock_openai_client = mocker.patch('app.openai_client')
+    mock_openai_client.chat.completions.create.side_effect = openai.APITimeoutError(
         request=mocker.Mock()
     )
 
@@ -63,8 +63,8 @@ def test_interpret_lyrics_timeout_error(mocker, caplog):
 
 def test_interpret_lyrics_generic_error(mocker, caplog):
     """Test handling of generic errors"""
-    mock_llm_client = mocker.patch('app.llm_client')
-    mock_llm_client.chat.completions.create.side_effect = Exception("Unknown error")
+    mock_openai_client = mocker.patch('app.openai_client')
+    mock_openai_client.chat.completions.create.side_effect = Exception("Unknown error")
 
     with caplog.at_level(logging.ERROR):
         with pytest.raises(OpenAIServiceError):
