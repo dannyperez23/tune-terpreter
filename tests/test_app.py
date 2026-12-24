@@ -22,9 +22,9 @@ def test_search_success(client, mocker):
     assert response.status_code == 200
     data = response.get_json()
     assert 'lyrics' in data
-    assert 'summary' in data
+    assert 'interpretation' in data
     assert data['lyrics'] == "Sample lyrics here\nLine 2\nLine3"
-    assert data['summary'] == "Sample interpretation"
+    assert data['interpretation'] == "Sample interpretation"
 
 
 def test_search_missing_song(client):

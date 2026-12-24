@@ -6,9 +6,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const errorDisplay = document.getElementById('error_display');
     const loadingDisplay = document.getElementById('loading_display');
     const lyricsDisplay = document.getElementById('lyrics_display');
-    const summaryDisplay = document.getElementById('summary_display');
+    const interpretationDisplay = document.getElementById('interpretation_display');
     const lyricsBox = document.getElementById('lyrics_box');
-    const summaryBox = document.getElementById('summary_box');
+    const interpretationBox = document.getElementById('interpretation_box');
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -39,8 +39,8 @@ document.addEventListener('DOMContentLoaded', function() {
         errorDisplay.textContent = '';
         lyricsDisplay.classList.add('hidden');
         lyricsBox.textContent = '';
-        summaryDisplay.classList.add('hidden');
-        summaryBox.textContent = '';
+        interpretationDisplay.classList.add('hidden');
+        interpretationBox.textContent = '';
         
         loadingDisplay.classList.remove('hidden');
         try {
@@ -57,9 +57,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             lyricsDisplay.classList.remove('hidden');
-            summaryDisplay.classList.remove('hidden');
+            interpretationDisplay.classList.remove('hidden');
             lyricsBox.textContent = data.lyrics;
-            summaryBox.textContent = data.summary;
+            interpretationBox.textContent = data.interpretation;
 
         } catch (error) {
             errorDisplay.textContent = error.message;

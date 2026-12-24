@@ -150,14 +150,14 @@ def search():
         return jsonify({'error': 'Genius service unavailable'}), 502
     
     try:
-        summary = interpret_lyrics(lyrics)
+        interpretation = interpret_lyrics(lyrics)
     except OpenAIServiceError:
         return jsonify({'error': 'Failed to generate interpretation'}), 502
         
     
     return jsonify({
         'lyrics': lyrics,
-        'summary': summary
+        'interpretation': interpretation
     })
 
 @app.errorhandler(429)
