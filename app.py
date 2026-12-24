@@ -43,7 +43,7 @@ if not GENIUS_ACCESS_TOKEN:
     raise ValueError("GENIUS_ACCESS_TOKEN not found in environment variables")
 
 llm_client = openai.OpenAI(api_key=OPENAI_API_KEY)
-genius = lyricsgenius.Genius(GENIUS_ACCESS_TOKEN)
+genius_client = lyricsgenius.Genius(GENIUS_ACCESS_TOKEN)
 
 # Load LLM and Prompt variables
 OPENAI_LLM_MODEL = os.getenv("OPENAI_LLM_MODEL", "gpt-4o-mini")
@@ -66,7 +66,7 @@ def fetch_lyrics(song_title, artist_name):
             logger.error("Empty string passed as artist name")
             raise SongNotFoundError(f"Empty artist name")
         
-        song = genius.search_song(song_title, artist_name)
+        song = genius_client.search_song(song_title, artist_name)
 
         if song and song.lyrics:
             logger.info(f"{song_title}, {artist_name} successfully found")
