@@ -132,16 +132,16 @@ def search():
     if not data:
         return jsonify({'error': 'No data provided.'}), 400
     
-    song = data.get('song')
-    artist = data.get('artist')
+    song_title = data.get('song')
+    artist_name = data.get('artist')
 
-    if not song:
+    if not song_title:
         return jsonify({'error': 'Query incomplete. Missing song title.'}), 400
-    if not artist:
+    if not artist_name:
         return jsonify({'error': 'Query incomplete. Missing artist name.'}), 400
     
     try:
-        lyrics = fetch_lyrics(song, artist)
+        lyrics = fetch_lyrics(song_title, artist_name)
     except SongNotFoundError:
         return jsonify({'error': 'Song not found'}), 404
     except LyricsNotFoundError:
