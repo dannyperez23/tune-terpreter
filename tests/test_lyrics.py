@@ -9,7 +9,7 @@ def test_fetch_lyrics_success(mocker):
     mock_song.lyrics = "These are the lyrics\nLine 2\nLine 3"
 
     #Mock the genius.search_song method
-    mock_genius = mocker.patch('app.genius.search_song')
+    mock_genius = mocker.patch('app.genius_client.search_song')
     mock_genius.return_value = mock_song
 
     result = fetch_lyrics("Test Song", "Test Artist")
@@ -36,7 +36,7 @@ def test_fetch_lyrics_unavailable_lyrics(mocker, caplog):
     mock_song = mocker.Mock()
     mock_song.lyrics = ""
 
-    mock_genius = mocker.patch('app.genius.search_song')
+    mock_genius = mocker.patch('app.genius_client.search_song')
     mock_genius.return_value = mock_song
 
     with caplog.at_level(logging.WARNING):
@@ -47,7 +47,7 @@ def test_fetch_lyrics_unavailable_lyrics(mocker, caplog):
 
 def test_fetch_lyrics_song_not_found(mocker, caplog):
     # Mock the genius.search_song method
-    mock_genius = mocker.patch('app.genius.search_song')
+    mock_genius = mocker.patch('app.genius_client.search_song')
     mock_genius.return_value = None #Song not found
 
     with caplog.at_level(logging.WARNING):
@@ -59,7 +59,7 @@ def test_fetch_lyrics_song_not_found(mocker, caplog):
 
 def test_fetch_lyrics_generic_error(mocker, caplog):
     #Mock the genius.search_song raising an API Error Exception
-    mock_genius = mocker.patch('app.genius.search_song')
+    mock_genius = mocker.patch('app.genius_client.search_song')
     mock_genius.side_effect = Exception("API Error")
 
     with caplog.at_level(logging.ERROR):

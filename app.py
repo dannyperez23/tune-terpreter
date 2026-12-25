@@ -42,8 +42,8 @@ if not OPENAI_API_KEY:
 if not GENIUS_ACCESS_TOKEN:
     raise ValueError("GENIUS_ACCESS_TOKEN not found in environment variables")
 
-llm_client = openai.OpenAI(api_key=OPENAI_API_KEY)
-genius = lyricsgenius.Genius(GENIUS_ACCESS_TOKEN)
+openai_client = openai.OpenAI(api_key=OPENAI_API_KEY)
+genius_client = lyricsgenius.Genius(GENIUS_ACCESS_TOKEN)
 
 # Load LLM and Prompt variables
 OPENAI_LLM_MODEL = os.getenv("OPENAI_LLM_MODEL", "gpt-4o-mini")
@@ -66,7 +66,7 @@ def fetch_lyrics(song_title, artist_name):
             logger.error("Empty string passed as artist name")
             raise SongNotFoundError(f"Empty artist name")
         
-        song = genius.search_song(song_title, artist_name)
+        song = genius_client.search_song(song_title, artist_name)
 
         if song and song.lyrics:
             logger.info(f"{song_title}, {artist_name} successfully found")
@@ -87,7 +87,7 @@ def fetch_lyrics(song_title, artist_name):
 # Function to interpret lyrics using OpenAI API
 def interpret_lyrics(lyrics):
     try:
-        response = llm_client.chat.completions.create(
+        response = openai_client.chat.completions.create(
             model=OPENAI_LLM_MODEL,
             messages=[
                 {"role": "system", "content": LLM_PROMPT},
@@ -132,16 +132,16 @@ def search():
     if not data:
         return jsonify({'error': 'No data provided.'}), 400
     
-    song = data.get('song')
-    artist = data.get('artist')
+    song_title = data.get('song')
+    artist_name = data.get('artist')
 
-    if not song:
+    if not song_title:
         return jsonify({'error': 'Query incomplete. Missing song title.'}), 400
-    if not artist:
+    if not artist_name:
         return jsonify({'error': 'Query incomplete. Missing artist name.'}), 400
     
     try:
-        lyrics = fetch_lyrics(song, artist)
+        lyrics = fetch_lyrics(song_title, artist_name)
     except SongNotFoundError:
         return jsonify({'error': 'Song not found'}), 404
     except LyricsNotFoundError:
@@ -150,14 +150,14 @@ def search():
         return jsonify({'error': 'Genius service unavailable'}), 502
     
     try:
-        summary = interpret_lyrics(lyrics)
+        interpretation = interpret_lyrics(lyrics)
     except OpenAIServiceError:
         return jsonify({'error': 'Failed to generate interpretation'}), 502
         
     
     return jsonify({
         'lyrics': lyrics,
-        'summary': summary
+        'interpretation': interpretation
     })
 
 @app.errorhandler(429)
